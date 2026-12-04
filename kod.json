@@ -291,5 +291,22 @@
       }
     ],
     "createdAt": 1796343127317
+  },
+  {
+    "id": "1796343204901-q4b5ja",
+    "title": "zadatak 26",
+    "note": "Napraviti klasu Krug sa poljem precnik (double) i metodama IzracunajObim() i IzracunajPovrsinu() koje vracaju odgovarajuce vrednosti(koristi komandu Math.PI). U Main-u napraviti objekat uneti precnik sa tastature i ispisati obim i povrsinu",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343204901-q4b5ja/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343204901-q4b5ja/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343206208
   }
 ]
