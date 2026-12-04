@@ -631,5 +631,22 @@
       }
     ],
     "createdAt": 1796345283769
+  },
+  {
+    "id": "1796345314260-pi7enf",
+    "title": "zadatak 46",
+    "note": "Napraviti metodu ProveriOcenu(int ocena) koja proverava da li je ocena u opsegu od 1 do 5, i ako nije baca izuzetak tipa ArgumentException sa odgovarajucom porukom.U metodi Main uneti ocenu sa tastature, pozvati metodu ProveriOcenu unutar try bloka, i u catch bloku ispisati poruku greske preko ex.message",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345314260-pi7enf/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345314260-pi7enf/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345315468
   }
 ]
