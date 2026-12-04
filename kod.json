@@ -495,5 +495,22 @@
       }
     ],
     "createdAt": 1796344977067
+  },
+  {
+    "id": "1796345011210-jac57t",
+    "title": "zadatak 38",
+    "note": "Objašnjenje: Zadatak objašnjava preklapanje(overload) metoda-postojanje više metoda istog imena u istoj klasi koje se razlikuju po broju ili tipu parametra.\nTekst: Napravi klasu Kalkulator sa tri metode istog imena broja, a treći prima tri cela broja. U Main-u pozvati sve tri verzije metode Saberi i ispisati rezultate, kako bi se videlo da kompajler sam prepoznaje koju verziju treba pozvati.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345011210-jac57t/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345011210-jac57t/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345012665
   }
 ]
