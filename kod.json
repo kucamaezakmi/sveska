@@ -308,5 +308,22 @@
       }
     ],
     "createdAt": 1796343206208
+  },
+  {
+    "id": "1796343695019-mb8quu",
+    "title": "zadatak 27",
+    "note": "Napraviti klasu pravugaonik sa poljima sirina i visina(tip double) i konstruktorom koji prima dva parametra i njima postavlja vrednosti polja. U Main-u napraviti dva objekta klase pravugaonik sa razlicitim vrednostima, prosledjujuci ih direktno kroz konstruktor, i ispisati njihove povrsine.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343695019-mb8quu/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343695019-mb8quu/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343696271
   }
 ]
