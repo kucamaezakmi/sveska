@@ -274,5 +274,22 @@
       }
     ],
     "createdAt": 1791252469332
+  },
+  {
+    "id": "1796343126021-yi20f2",
+    "title": "zadatak 25",
+    "note": "Napraviti klasu automobil sa poljima marka(string) i godisteProizvodnje(int)i metodom Prikazi() koja ispisuje podatke o automobilu. U metodi Main napiraviti jedan objekat te klase, postaviti vrednost poljima i pozvati metodu Prikazi().",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343126021-yi20f2/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343126021-yi20f2/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343127317
   }
 ]
