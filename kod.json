@@ -376,5 +376,22 @@
       }
     ],
     "createdAt": 1796343891959
+  },
+  {
+    "id": "1796343928684-5yays5",
+    "title": "zadatak 31",
+    "note": "Napraviti klasu Zaposleni sa javnim(public) poljem plata(double).U Main-u napraviti objekat i pokušati mu postaviti platu na negativnu vrednost(na primer -500),a zatim tu(pogresnu) vrednost ispisati na ekran.Uočiti da program to dozvoljava iako plata ne bi smal biti negativna",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343928684-5yays5/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343928684-5yays5/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343930033
   }
 ]
