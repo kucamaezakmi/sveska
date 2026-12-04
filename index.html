@@ -38,10 +38,12 @@ let allEntries = [];
 
 function cardHtml(e, i) {
   return '<div class="card" tabindex="0" role="button" data-i="' + i + '" aria-label="Otvori zadatak ' + esc(e.title) + '">' +
-    '<img src="' + esc(e.imagePath) + '" alt="Zadatak: ' + esc(e.title) + '" loading="lazy">' +
+    '<img src="' + esc(e.images[0]) + '" alt="Zadatak: ' + esc(e.title) + '" loading="lazy">' +
     '<div class="meta">' +
       '<div class="t">' + esc(e.title) + '</div>' +
-      '<div class="s"><span class="tag">' + esc(e.subject) + '</span>' + fmtDate(e.createdAt) + '</div>' +
+      '<div class="s"><span class="tag">' + esc(e.subject || "Opšte") + '</span>' +
+        (e.images.length > 1 ? '<span class="tag">' + esc(plural(e.images.length, "slika", "slike", "slika")) + '</span>' : '') +
+        fmtDate(e.createdAt) + '</div>' +
     '</div>' +
   '</div>';
 }
@@ -99,8 +101,14 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
+// Set by openModal: steps to the previous (-1) or next (+1) image of the open
+// task. A no-op for single-image tasks.
+let stepImage = function () {};
+
 function onModalKey(ev) {
   if (ev.key === "Escape") { closeModal(); return; }
+  if (ev.key === "ArrowLeft") { ev.preventDefault(); stepImage(-1); }
+  if (ev.key === "ArrowRight") { ev.preventDefault(); stepImage(1); }
   if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); zoomBy(1.3); }
   if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); zoomBy(1 / 1.3); }
   if (ev.key === "0") { ev.preventDefault(); resetZoom(); }
@@ -172,24 +180,31 @@ function openModal(e) {
   const root = document.getElementById("modalRoot");
   document.body.style.overflow = "hidden";
 
+  const many = e.images.length > 1;
   root.innerHTML = '<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="' + esc(e.title) + '">' +
     '<div class="lb-bar">' +
       '<div style="min-width:0">' +
         '<div class="lb-title">' + esc(e.title) + '</div>' +
-        '<div class="lb-meta"><span class="tag">' + esc(e.subject) + '</span>' + fmtDate(e.createdAt) + '</div>' +
+        '<div class="lb-meta"><span class="tag">' + esc(e.subject || "Opšte") + '</span>' + fmtDate(e.createdAt) + '</div>' +
       '</div>' +
       '<div class="lb-tools">' +
+        (many
+          ? '<button class="lb-btn" id="lbPrev" aria-label="Prethodna slika">&lsaquo;</button>' +
+            '<span class="lb-zoom" id="lbPos"></span>' +
+            '<button class="lb-btn" id="lbNext" aria-label="Sledeća slika">&rsaquo;</button>'
+          : '') +
         '<button class="lb-btn" id="lbOut" aria-label="Umanji">&minus;</button>' +
         '<span class="lb-zoom" id="lbZoom">100%</span>' +
         '<button class="lb-btn" id="lbIn" aria-label="Uvećaj">+</button>' +
         '<button class="lb-btn" id="lbFit">Uklopi</button>' +
-        '<a class="lb-btn" href="' + esc(e.imagePath) + '" target="_blank" rel="noopener">Original</a>' +
+        '<a class="lb-btn" id="lbOrig" target="_blank" rel="noopener">Original</a>' +
+        (e.hasCode ? '<a class="lb-btn" href="zadaci.html#z-' + esc(e.id) + '">Kod</a>' : '') +
         '<button class="lb-btn" id="lbClose" aria-label="Zatvori">&times;</button>' +
       '</div>' +
     '</div>' +
-    '<div class="lb-stage" id="lbStage"><img id="lbImg" src="' + esc(e.imagePath) + '" alt="Zadatak: ' + esc(e.title) + '"></div>' +
+    '<div class="lb-stage" id="lbStage"><img id="lbImg" alt="Zadatak: ' + esc(e.title) + '"></div>' +
     (e.note ? '<div class="lb-note">' + esc(e.note) + '</div>' : '') +
-    '<div class="lb-hint">Točkić miša ili dupli klik za zumiranje, prevlačenje za pomeranje. Tasteri + i - i 0, Escape zatvara.</div>' +
+    '<div class="lb-hint">Točkić miša ili dupli klik za zumiranje, prevlačenje za pomeranje. Tasteri + i - i 0' + (many ? ', strelice menjaju sliku' : '') + ', Escape zatvara.</div>' +
   '</div>';
 
   const stage = document.getElementById("lbStage");
@@ -201,8 +216,22 @@ function openModal(e) {
     // Wait one frame so the stage has its final height before measuring.
     requestAnimationFrame(fitImage);
   }
-  if (img.complete && img.naturalWidth) ready();
-  else img.addEventListener("load", ready);
+  // Fires for every image shown, so each one is fitted to the stage.
+  img.addEventListener("load", ready);
+
+  let current = 0;
+  function showImage(k) {
+    current = (k + e.images.length) % e.images.length;
+    img.src = e.images[current];
+    document.getElementById("lbOrig").href = e.images[current];
+    if (many) document.getElementById("lbPos").textContent = (current + 1) + " / " + e.images.length;
+  }
+  stepImage = many ? function (d) { showImage(current + d); } : function () {};
+  showImage(0);
+  if (many) {
+    document.getElementById("lbPrev").addEventListener("click", function () { stepImage(-1); });
+    document.getElementById("lbNext").addEventListener("click", function () { stepImage(1); });
+  }
 
   document.getElementById("lbClose").addEventListener("click", closeModal);
   document.getElementById("lbIn").addEventListener("click", function () { zoomBy(1.35); });
@@ -286,7 +315,7 @@ function openModal(e) {
 async function load() {
   const statusEl = document.getElementById("status");
   try {
-    allEntries = await loadEntries();
+    allEntries = await loadGallery();
 
     document.getElementById("toolbar").hidden = allEntries.length === 0;
     document.getElementById("search").addEventListener("input", applyFilter);
