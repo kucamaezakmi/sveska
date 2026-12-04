@@ -325,5 +325,22 @@
       }
     ],
     "createdAt": 1796343696271
+  },
+  {
+    "id": "1796343805682-wzeb79",
+    "title": "zadatak 28",
+    "note": "Napraviti klasu Proizvod sa poljima naziv (string) i cena (double) i konstruktorom koji prima oba podatka kao parametre. U Main-u napraviti tro objekta klase Proizvod sa različitim nazivima i cenama, ispisati podatke za svaki i na kraju izračunati i ispisati ukupnu vrednost sva tri proizvoda.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343805682-wzeb79/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343805682-wzeb79/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343807207
   }
 ]
