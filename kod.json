@@ -393,5 +393,22 @@
       }
     ],
     "createdAt": 1796343930033
+  },
+  {
+    "id": "1796344779633-3upjli",
+    "title": "zadatak 32",
+    "note": "Napraviti klasu BankovniRacun sa privatnim(private) poljem stanje (double). Napraviti metodu GetStanje() koja vraća vrednost polja i metodu SetStanje(double vrednost) koja postavlja polje samo ako je prosleđena vrednost veća ili jednaka 0, u suprotnom ispisuje poruku o grešci. U Main-u isprobati postavljanje ispravne i neispravne vrednosti.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796344779633-3upjli/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796344779633-3upjli/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796344780997
   }
 ]
