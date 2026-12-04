@@ -427,5 +427,22 @@
       }
     ],
     "createdAt": 1796344827962
+  },
+  {
+    "id": "1796344864686-mf9tca",
+    "title": "zadatak 34",
+    "note": "Napraviti klasu Iphone18 koja ima promenljivu CENA(double) i menja je metoda SETCENA i GETCENA.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796344864686-mf9tca/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796344864686-mf9tca/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796344866091
   }
 ]
