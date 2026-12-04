@@ -478,5 +478,22 @@
       }
     ],
     "createdAt": 1796344937923
+  },
+  {
+    "id": "1796344975741-iyn2gu",
+    "title": "zadatak 37",
+    "note": "Napraviti klasu Student sa instancnim poljem ime (string) i statičkim poljem brojStudenata (int) koje se uvecava za 1 u svakom pozivu konstruktora. U Main-u napraviti tri objekta klase Student i na kraju ispisati vrednost statickog polja brojStudenata preko imena klase.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796344975741-iyn2gu/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796344975741-iyn2gu/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796344977067
   }
 ]
