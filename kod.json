@@ -512,5 +512,22 @@
       }
     ],
     "createdAt": 1796345012665
+  },
+  {
+    "id": "1796345045952-woliwl",
+    "title": "zadatak 39",
+    "note": "Napraviti klasu Knjiga sa poljima naslov(string) i brojStrana(int). Napraviti niz od 4 objekta klase Knjiga, popuniti ga podacima kroz petlju (unos sa tastature), a zatim kroz drugu petlju ispisati podatke o svakog knjizi i izračunati prosečan broj strana za ove knjige.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345045952-woliwl/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345045952-woliwl/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345047571
   }
 ]
