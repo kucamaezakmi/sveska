@@ -55,6 +55,16 @@
         <ul class="picked-files" id="codePicked" hidden></ul>
       </div>
 
+      <div class="field">
+        <span class="lbl">Slike</span>
+        <div class="dropzone">
+          <label class="file-label" for="codeImgInput">Dodaj slike</label>
+          <input type="file" id="codeImgInput" accept="image/*" multiple hidden>
+          <span class="dz-hint" id="codeImgHint"></span>
+          <div class="thumbs" id="codeImgPreview"></div>
+        </div>
+      </div>
+
       <div id="codeErr" class="err" hidden></div>
 
       <div class="actions">
@@ -283,7 +293,8 @@ async function ghJson(url, method, body) {
 // so a multi-file task is saved or removed as a whole. The contents API needs
 // one commit per file and leaves half a task behind when a later call fails.
 // build(entries) gets the kod.json entries at the current head and returns
-// { entries, files: [{ path, content }] }; content null deletes the file.
+// { entries, files: [{ path, content } | { path, base64 }] }: content is UTF-8
+// text, base64 is binary (images), content null deletes the file.
 async function commitCodeChanges(build, message) {
   let lastErr;
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
@@ -293,11 +304,17 @@ async function commitCodeChanges(build, message) {
     const current = await getJsonFile(CODE_PATH, headSha);
     const change = build(current.entries.slice());
 
-    const tree = change.files.map(function (f) {
+    // A tree entry's inline content must be UTF-8 text, so binary files go
+    // up as blobs first and the tree points at their sha.
+    const tree = await Promise.all(change.files.map(async function (f) {
+      if (f.base64) {
+        const blob = await ghJson(SITE.apiBase + "/git/blobs", "POST", { content: f.base64, encoding: "base64" });
+        return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
+      }
       return f.content === null
         ? { path: f.path, mode: "100644", type: "blob", sha: null }
         : { path: f.path, mode: "100644", type: "blob", content: f.content };
-    });
+    }));
     tree.push({ path: CODE_PATH, mode: "100644", type: "blob", content: JSON.stringify(change.entries, null, 2) });
 
     const newTree = await ghJson(SITE.apiBase + "/git/trees", "POST", { base_tree: head.tree.sha, tree: tree });
@@ -412,8 +429,53 @@ function showCodePick() {
   list.hidden = false;
 }
 
+// Images attached to a code task: compressed JPEG data URLs, in upload order.
+const MAX_CODE_IMAGES = 10;
+const CODE_IMG_HINT = "Opciono: tekst zadatka, izlaz programa. Može i Ctrl+V snimka ekrana.";
+let codeImgs = [];
+
+function showCodeImgs() {
+  const wrap = document.getElementById("codeImgPreview");
+  document.getElementById("codeImgHint").textContent = codeImgs.length
+    ? plural(codeImgs.length, "slika", "slike", "slika") + ", oko " +
+      Math.round(codeImgs.reduce(function (sum, d) { return sum + d.length * 0.75; }, 0) / 1024) + " KB."
+    : CODE_IMG_HINT;
+  wrap.innerHTML = codeImgs.map(function (d, i) {
+    return '<div class="preview-thumb"><img src="' + d + '" alt="Slika ' + (i + 1) + '">' +
+      '<button type="button" data-rm="' + i + '" aria-label="Ukloni sliku ' + (i + 1) + '">&times;</button></div>';
+  }).join("");
+  wrap.querySelectorAll("[data-rm]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      codeImgs.splice(Number(btn.dataset.rm), 1);
+      showCodeImgs();
+    });
+  });
+}
+
+// Compresses and appends images one by one, so a bad file is reported by name
+// and the good ones before it are kept.
+async function addCodeImgs(files) {
+  showErr("codeErr", "");
+  const images = Array.from(files).filter(function (f) { return f.type.startsWith("image/"); });
+  for (const f of images) {
+    if (codeImgs.length >= MAX_CODE_IMAGES) {
+      showErr("codeErr", "Najviše " + MAX_CODE_IMAGES + " slika po zadatku.");
+      break;
+    }
+    try {
+      codeImgs.push(await compressImage(f));
+    } catch (err) {
+      showErr("codeErr", (f.name || "Slika") + ": " + err.message);
+    }
+  }
+  showCodeImgs();
+}
+
 function resetCodeForm() {
   codePick = null;
+  codeImgs = [];
+  document.getElementById("codeImgInput").value = "";
+  showCodeImgs();
   document.getElementById("kodNaslov").value = "";
   document.getElementById("kodNapomena").value = "";
   document.getElementById("codeFileInput").value = "";
@@ -446,12 +508,14 @@ async function refreshCodeList() {
     list.hidden = false;
     list.innerHTML = entries.map(function (e) {
       const files = codeFiles(e);
+      const imgs = codeImages(e);
       return '<div class="code-row">' +
         '<div class="code-row-main">' +
           '<div class="t">' + esc(e.title) + '</div>' +
           '<div class="s"><span class="tag">' +
             esc(files.length === 1 ? files[0].name : plural(files.length, "fajl", "fajla", "fajlova")) +
-          '</span>' + fmtDate(e.createdAt) + '</div>' +
+          '</span>' + (imgs.length ? '<span class="tag">' + esc(plural(imgs.length, "slika", "slike", "slika")) + '</span>' : '') +
+          fmtDate(e.createdAt) + '</div>' +
         '</div>' +
         '<button class="ghost danger" type="button" data-id="' + esc(e.id) + '" data-title="' + esc(e.title) + '">Obriši</button>' +
       '</div>';
@@ -477,7 +541,9 @@ async function removeCodeEntry(id, btn, title) {
       const target = entries.find(function (e) { return e.id === id; });
       return {
         entries: entries.filter(function (e) { return e.id !== id; }),
-        files: target ? codeFiles(target).map(function (f) { return { path: f.path, content: null }; }) : []
+        files: target
+          ? codeFiles(target).concat(codeImages(target)).map(function (f) { return { path: f.path, content: null }; })
+          : []
       };
     }, "Ukloni zadatak sa kodom: " + title);
     await refreshCodeList();
@@ -716,6 +782,18 @@ async function onCodePicked(e) {
 }
 
 document.getElementById("codeDirInput").addEventListener("change", onCodePicked);
+document.getElementById("codeImgInput").addEventListener("change", async function (e) {
+  await addCodeImgs(e.target.files);
+  e.target.value = "";
+});
+// A screenshot pasted anywhere in the code form becomes a task image; pasted
+// text keeps its default behaviour in the title and note fields.
+document.getElementById("codeForm").addEventListener("paste", function (e) {
+  const files = Array.from(e.clipboardData ? e.clipboardData.files : []);
+  if (!files.some(function (f) { return f.type.startsWith("image/"); })) return;
+  e.preventDefault();
+  addCodeImgs(files);
+});
 document.getElementById("codeFileInput").addEventListener("change", onCodePicked);
 
 document.getElementById("codeForm").addEventListener("submit", async function (e) {
@@ -736,6 +814,11 @@ document.getElementById("codeForm").addEventListener("submit", async function (e
   const files = pick.files.map(function (f) {
     return { name: f.name, path: "kod/" + id + "/" + safePath(f.name), text: f.text };
   });
+  // Under kod/<id>/slike/, next to the code, so deleting the task's folder
+  // contents removes them too.
+  const images = codeImgs.map(function (d, i) {
+    return { path: "kod/" + id + "/slike/" + (i + 1) + ".jpg", base64: d.split(",")[1] };
+  });
 
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>Slanje';
@@ -748,11 +831,12 @@ document.getElementById("codeForm").addEventListener("submit", async function (e
         title: title,
         note: note,
         files: files.map(function (f) { return { name: f.name, path: f.path }; }),
+        images: images.map(function (img) { return { path: img.path }; }),
         createdAt: Date.now()
       });
       return {
         entries: entries,
-        files: files.map(function (f) { return { path: f.path, content: f.text }; })
+        files: files.map(function (f) { return { path: f.path, content: f.text }; }).concat(images)
       };
     }, "Dodaj zadatak sa kodom: " + title);
 
@@ -815,6 +899,7 @@ function enterApp() {
 
 mountGithubLink();
 showCodePick();
+showCodeImgs();
 
 (async function init() {
   if (!token) return;

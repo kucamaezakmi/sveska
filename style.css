@@ -711,3 +711,44 @@ button.ghost.danger { color: var(--danger); }
   max-height: 180px;
   overflow-y: auto;
 }
+
+/* Images attached to a code task: upload previews and the strip on zadaci.html. */
+.thumbs { display: flex; flex-wrap: wrap; gap: 12px; }
+.thumbs:empty { display: none; }
+
+.code-images {
+  display: flex;
+  gap: 10px;
+  padding: 0 16px 14px;
+  overflow-x: auto;
+}
+.code-images a { flex: none; display: block; }
+.code-images img {
+  height: 120px;
+  max-width: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  display: block;
+  cursor: zoom-in;
+}
+.code-images a:hover img { border-color: var(--line-hover); }
+
+.img-viewer {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: visible;
+}
+.img-viewer::backdrop { background: rgba(15, 23, 42, 0.85); }
+.img-viewer img {
+  display: block;
+  max-width: 96vw;
+  max-height: 92vh;
+  border-radius: 8px;
+  background: #fff;
+}
+.img-viewer form { position: absolute; top: 8px; right: 8px; margin: 0; }
+.img-viewer .lb-btn { background: rgba(15, 23, 42, 0.6); }

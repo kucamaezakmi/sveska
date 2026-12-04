@@ -55,6 +55,12 @@ function codeFiles(e) {
   return e.filePath ? [{ name: e.fileName, path: e.filePath }] : [];
 }
 
+// Images attached to a code task (text of the task, program output). Optional:
+// older entries have none.
+function codeImages(e) {
+  return Array.isArray(e.images) ? e.images.filter(function (i) { return i && i.path; }) : [];
+}
+
 function loadCode() {
   return loadIndex("kod.json", function (e) { return e.title && codeFiles(e).length > 0; });
 }

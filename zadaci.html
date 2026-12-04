@@ -29,6 +29,11 @@
   <div id="list" class="code-list" hidden></div>
 </div>
 
+<dialog class="img-viewer" id="imgViewer" aria-label="Slika zadatka">
+  <form method="dialog"><button class="lb-btn" aria-label="Zatvori">&times;</button></form>
+  <img id="imgViewerImg" alt="">
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
@@ -126,7 +131,32 @@ async function downloadZip(e) {
   e.sources.forEach(function (src) {
     if (src.code !== null) folder.file(src.name, src.code);
   });
+  // An image that fails to download is left out rather than failing the zip.
+  await Promise.all(codeImages(e).map(async function (img) {
+    try {
+      const res = await fetch(img.path);
+      if (res.ok) folder.file("slike/" + baseName(img.path), await res.blob());
+    } catch (err) {}
+  }));
   saveBlob(await zip.generateAsync({ type: "blob" }), e.title.replace(/[\\/:*?"<>|]+/g, "-") + ".zip");
+}
+
+function imagesHtml(e) {
+  const imgs = codeImages(e);
+  if (imgs.length === 0) return "";
+  return '<div class="code-images">' + imgs.map(function (img, k) {
+    return '<a href="' + esc(img.path) + '" data-img="' + k + '">' +
+      '<img src="' + esc(img.path) + '" alt="' + esc(e.title) + ', slika ' + (k + 1) + '" loading="lazy"></a>';
+  }).join("") + '</div>';
+}
+
+// Native <dialog>: Escape, focus trap and the backdrop come for free.
+function openImage(src, alt) {
+  const dlg = document.getElementById("imgViewer");
+  const img = document.getElementById("imgViewerImg");
+  img.src = src;
+  img.alt = alt;
+  dlg.showModal();
 }
 
 function cardHtml(e, i) {
@@ -146,6 +176,7 @@ function cardHtml(e, i) {
       '</div>' +
     '</div>' +
     (e.note ? '<p class="code-note">' + esc(e.note) + '</p>' : '') +
+    imagesHtml(e) +
     (many
       ? '<div class="code-tabs" role="tablist">' + e.sources.map(function (src, k) {
           return '<button type="button" role="tab" data-tab="' + k + '">' + esc(src.name) + '</button>';
@@ -181,6 +212,12 @@ function showSource(card, src, k) {
 }
 
 function bindCard(card, e) {
+  card.querySelectorAll("[data-img]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openImage(a.getAttribute("href"), a.querySelector("img").alt);
+    });
+  });
   card.querySelectorAll("[data-tab]").forEach(function (tab) {
     tab.addEventListener("click", function () {
       const k = Number(tab.dataset.tab);
@@ -244,6 +281,11 @@ async function load() {
     statusEl.textContent = "Ne mogu da učitam zadatke. Osveži stranicu za koji trenutak.";
   }
 }
+
+const viewer = document.getElementById("imgViewer");
+// A click on the backdrop lands on the dialog itself; on the image it does not.
+viewer.addEventListener("click", function (ev) { if (ev.target === viewer) viewer.close(); });
+viewer.addEventListener("close", function () { document.getElementById("imgViewerImg").removeAttribute("src"); });
 
 mountGithubLink();
 load();
