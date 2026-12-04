@@ -546,5 +546,22 @@
       }
     ],
     "createdAt": 1796345082521
+  },
+  {
+    "id": "1796345135350-631z77",
+    "title": "zadatak 41",
+    "note": "Objasnjenje:Zadatak objasnjava pojam parcijalne (partial) klase - klasa cija se definicija moze podeliti u vise delova koji se pri kompajliranju spajaju u jednu celinu.\nTekst:Napraviti klasu automobil kao parcijalnu klasu(partial class),tako sto se njena definicija podeli u dva dela - prvi deo sa poljima marka i godiste, a drugi deo sa metodom Prikazi() koja ispisuje te podatke. Iako oba dela u ovom zadatku stoje u istom fajlu(radi jednostavnosti), napomenuti da bi se u praksi obicno nalazili u dva odvojena .cs fajla. U Main-u napraviti objekat i pozvati metodu",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345135350-631z77/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345135350-631z77/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345136731
   }
 ]
