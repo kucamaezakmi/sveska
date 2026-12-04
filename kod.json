@@ -580,5 +580,22 @@
       }
     ],
     "createdAt": 1796345173362
+  },
+  {
+    "id": "1796345207207-a3o0ni",
+    "title": "zadatak 43",
+    "note": "Objasnjenje: Zadatak uvodi osnovnu strukturu try-catach bloka koji hvata izuzetak opsteg tipa Exception i sprecava da se program pise.\nTekst:Proraditi program za deljenje dva broja iz prethodnog zadatka tako da opasna linija koda(deljenje) bude smestena unutar try bloka. Dodati catch blok koji hvata Exception i ispisuje poruku da je doslo do greske, tako da program cak i ako korisnik unese o, nastavi da radi umesto da prekine",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345207207-a3o0ni/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345207207-a3o0ni/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345208437
   }
 ]
