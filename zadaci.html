@@ -29,11 +29,6 @@
   <div id="list" class="code-list" hidden></div>
 </div>
 
-<dialog class="img-viewer" id="imgViewer" aria-label="Slika zadatka">
-  <form method="dialog"><button class="lb-btn" aria-label="Zatvori">&times;</button></form>
-  <img id="imgViewerImg" alt="">
-</dialog>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
@@ -141,27 +136,9 @@ async function downloadZip(e) {
   saveBlob(await zip.generateAsync({ type: "blob" }), e.title.replace(/[\\/:*?"<>|]+/g, "-") + ".zip");
 }
 
-function imagesHtml(e) {
-  const imgs = codeImages(e);
-  if (imgs.length === 0) return "";
-  return '<div class="code-images">' + imgs.map(function (img, k) {
-    return '<a href="' + esc(img.path) + '" data-img="' + k + '">' +
-      '<img src="' + esc(img.path) + '" alt="' + esc(e.title) + ', slika ' + (k + 1) + '" loading="lazy"></a>';
-  }).join("") + '</div>';
-}
-
-// Native <dialog>: Escape, focus trap and the backdrop come for free.
-function openImage(src, alt) {
-  const dlg = document.getElementById("imgViewer");
-  const img = document.getElementById("imgViewerImg");
-  img.src = src;
-  img.alt = alt;
-  dlg.showModal();
-}
-
 function cardHtml(e, i) {
   const many = e.sources.length > 1;
-  return '<article class="code-card" data-i="' + i + '">' +
+  return '<article class="code-card" id="z-' + esc(e.id) + '" data-i="' + i + '">' +
     '<div class="code-head">' +
       '<div>' +
         '<div class="code-title">' + esc(e.title) + '</div>' +
@@ -176,7 +153,6 @@ function cardHtml(e, i) {
       '</div>' +
     '</div>' +
     (e.note ? '<p class="code-note">' + esc(e.note) + '</p>' : '') +
-    imagesHtml(e) +
     (many
       ? '<div class="code-tabs" role="tablist">' + e.sources.map(function (src, k) {
           return '<button type="button" role="tab" data-tab="' + k + '">' + esc(src.name) + '</button>';
@@ -212,12 +188,6 @@ function showSource(card, src, k) {
 }
 
 function bindCard(card, e) {
-  card.querySelectorAll("[data-img]").forEach(function (a) {
-    a.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      openImage(a.getAttribute("href"), a.querySelector("img").alt);
-    });
-  });
   card.querySelectorAll("[data-tab]").forEach(function (tab) {
     tab.addEventListener("click", function () {
       const k = Number(tab.dataset.tab);
@@ -276,16 +246,15 @@ async function load() {
     document.getElementById("toolbar").hidden = allEntries.length === 0;
     document.getElementById("search").addEventListener("input", applyFilter);
     render(allEntries);
+    // The cards render after the page loads, so the browser's own jump to
+    // #z-<id> (the "Kod" link on index.html) has nothing to land on yet.
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView();
   } catch (err) {
     statusEl.hidden = false;
     statusEl.textContent = "Ne mogu da učitam zadatke. Osveži stranicu za koji trenutak.";
   }
 }
-
-const viewer = document.getElementById("imgViewer");
-// A click on the backdrop lands on the dialog itself; on the image it does not.
-viewer.addEventListener("click", function (ev) { if (ev.target === viewer) viewer.close(); });
-viewer.addEventListener("close", function () { document.getElementById("imgViewerImg").removeAttribute("src"); });
 
 mountGithubLink();
 load();

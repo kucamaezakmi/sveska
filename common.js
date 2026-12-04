@@ -65,6 +65,32 @@ function loadCode() {
   return loadIndex("kod.json", function (e) { return e.title && codeFiles(e).length > 0; });
 }
 
+// Everything index.html shows: image tasks from entries.json plus code tasks
+// that have images, as { id, title, subject, note, images: [path], createdAt,
+// hasCode }. Each task stays stored where it was uploaded, so deleting it from
+// upload.html removes it here too. Tasks 1-23 exist in both files under one
+// id: they appear once, with hasCode so the lightbox can link to the code.
+async function loadGallery() {
+  const both = await Promise.all([loadEntries(), loadCode().catch(function () { return []; })]);
+  const code = both[1];
+  const codeIds = new Set(code.map(function (e) { return e.id; }));
+
+  const fromImages = both[0].map(function (e) {
+    return { id: e.id, title: e.title, subject: e.subject, note: e.note,
+      images: [e.imagePath], createdAt: e.createdAt, hasCode: codeIds.has(e.id) };
+  });
+  const imageIds = new Set(fromImages.map(function (e) { return e.id; }));
+  const fromCode = code
+    .filter(function (e) { return !imageIds.has(e.id) && codeImages(e).length > 0; })
+    .map(function (e) {
+      return { id: e.id, title: e.title, subject: e.subject, note: e.note,
+        images: codeImages(e).map(function (i) { return i.path; }), createdAt: e.createdAt, hasCode: true };
+    });
+
+  return fromImages.concat(fromCode)
+    .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+}
+
 // Serbian plural: plural(1, "fajl", "fajla", "fajlova") -> "1 fajl", 3 -> "3 fajla", 5 -> "5 fajlova".
 function plural(n, one, few, many) {
   const d = n % 10;
