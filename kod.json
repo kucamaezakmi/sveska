@@ -410,5 +410,22 @@
       }
     ],
     "createdAt": 1796344780997
+  },
+  {
+    "id": "1796344826587-l013gg",
+    "title": "zadatak 33",
+    "note": "Napraviti klasu BankovniRacun sa privatnim poljem Stanje (double) i svojstvom Stanje koje preko get bloka vraća polje, a preko set bloka postavlja polje samo ako je vrednost veća ili jednaka 0. U Main-u koristiti svojstvo Stanje kao da je obično polje (račun.Stanje = 1000;)",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796344826587-l013gg/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796344826587-l013gg/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796344827962
   }
 ]
