@@ -563,5 +563,22 @@
       }
     ],
     "createdAt": 1796345136731
+  },
+  {
+    "id": "1796345171800-h0fb90",
+    "title": "zadatak 42",
+    "note": "Objasnjenje: Zadatak objasnjava pojam dinamicke biblioteke klasa(.dll) i pokazuje kako se klasa napisana u posebnim Class Library projektu koristi iz ConsoleApp projekta preko refrence i using.\nTekst:Napraviti u Visual Studiju 2017 novo resenje (Solution) sa dva projekta: prvi projekat tipa Class Library(.NET Framework) nazvati MojaBiblioteka i u njemu napraviti jednu klasu Pozdrav sa statickom metodom PozdraviKorisnika() koja vraca tekst pozdrava.Drugi projekat tipa ConsoleApp.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345171800-h0fb90/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345171800-h0fb90/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345173362
   }
 ]
