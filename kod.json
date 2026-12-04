@@ -614,5 +614,22 @@
       }
     ],
     "createdAt": 1796345252205
+  },
+  {
+    "id": "1796345282424-kkhzaj",
+    "title": "zadatak 45",
+    "note": "Napisati program koji od korisnika traži da unese svoju starost kao ceo broj. Pretvaranje unetog teksta u broj (Convert.ToInt32) staviti u try blok. Dodati catch blok koji hvata FormatException i ispisuje poruku da unos mora biti ceo broj. Pokrenuti program i uneti neki tekst (na primer \"abc\") umesto broja da bi se izuzetak izvao.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345282424-kkhzaj/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345282424-kkhzaj/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345283769
   }
 ]
