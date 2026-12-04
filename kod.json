@@ -648,5 +648,22 @@
       }
     ],
     "createdAt": 1796345315468
+  },
+  {
+    "id": "1796345350882-m0qhz3",
+    "title": "zadatak 47",
+    "note": "Napraviti klasu NegativanBrojException koja nasleđuje Exception i u svom konstruktoru prosledjuje poruku. U metodi Main uneti ceo broj sa tastature; ako je broj negativan baciti(throw) svoj sopstveni izuzetak sa odgovarajucom porukom, a u catch bloku ga uhvatiti i ispisati preko ex.Message.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345350882-m0qhz3/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345350882-m0qhz3/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345352392
   }
 ]
