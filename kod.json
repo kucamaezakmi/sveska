@@ -529,5 +529,22 @@
       }
     ],
     "createdAt": 1796345047571
+  },
+  {
+    "id": "1796345081265-98w541",
+    "title": "zadatak 40",
+    "note": "Napraviti klasu Vektor sa poljima x i y (tip double) i konstruktorom sa parametrima. Preklopiti(overload-ovati) operator + tako da sabiranje dva objekta klase Vektor vraca novi objekat Vektor cije su koordinate zbir svih odgovarajucih koordinata sabiraka. U Main-u napraviti dva vektora i sabrati ih koriscenjem operatora +, a zatim ispisati rezultate.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345081265-98w541/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345081265-98w541/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345082521
   }
 ]
