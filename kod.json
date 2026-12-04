@@ -342,5 +342,22 @@
       }
     ],
     "createdAt": 1796343807207
+  },
+  {
+    "id": "1796343851375-3uuwyc",
+    "title": "zadatak 29",
+    "note": "Napraviti klasu Osoba sa poljima ime (\"string\") i godine (int) i konstruktorom Osoba(string ime, int godine) čiji parametri imaju ista imena kao polja klase. Kroz konstruktor, uz pomoć ključne reči this, ispravno dodeliti vrednosti parametara odgovarajućim poljima. U Main-u napraviti objekat i ispisati njegove podatke.\n\nDa bismo se pozvali baš na polje objekta, a ne na parametar, koristimo ključnu reč this, koja predstavlja refrencu na trenutni objekat - this.ime je polje ovog objekta, dok je ime (bez this) parametar konstruktora. Zato naredba this.ime = ime; znači \"polju ime ovog objekta dodeli vrednost parametra ime\".",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343851375-3uuwyc/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343851375-3uuwyc/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343852692
   }
 ]
