@@ -444,5 +444,22 @@
       }
     ],
     "createdAt": 1796344866091
+  },
+  {
+    "id": "1796344899735-b1kz47",
+    "title": "zadatak 35",
+    "note": "Napraviti klasu Ucenik sa privatnim poljem ocena (int) i svojstvom Ocena koje u setteru dozvoljava samo vrednosti od 1 do 5 - ako je uneta vrednost van tog opsega, ispisati poruku o grešci i ne menjati polje. U Main-u napraviti objekat i isprobati postavljanje ispravne i neispravne ocene.\nPogledaj zadatak",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796344899735-b1kz47/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796344899735-b1kz47/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796344901207
   }
 ]
