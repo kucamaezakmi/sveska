@@ -665,5 +665,22 @@
       }
     ],
     "createdAt": 1796345352392
+  },
+  {
+    "id": "1796345391132-kjmzm5",
+    "title": "zadatak 48",
+    "note": "Napraviti klasu NedovoljnoSredstavaException (nasleđuje Exception). Napraviti klasu BankovniRacun sa poljem Stanje (double) i metodom Podigni(double iznos) koja, ako je iznos veći od stanja, baca NedovoljnoSredstavaException sa odgovarajućom porukom, a u suprotnom umanjuje stanje, računa i ispisuje potvrdu. U metodi Main napraviti objekat računa, uneti iznos podizanja sa tastature, pozvati Podigni unutar try bloka i uhvatiti eventualni izuzetak.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345391132-kjmzm5/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345391132-kjmzm5/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345392773
   }
 ]
