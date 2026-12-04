@@ -597,5 +597,22 @@
       }
     ],
     "createdAt": 1796345208437
+  },
+  {
+    "id": "1796345250805-1o1aqt",
+    "title": "zadatak 44",
+    "note": "Napraviti niz od 5 celih brojeva. Sa tastature uneti redni broj elemenata i broj kojim ce se taj element podeliti. U try bloku pristupiti elementu niza i podeliti ga unetim brojem.Dodati dva catch bloka-jedan koji hvata IndexOutOfRangeExcpetion(za pogresan redni broj) i jedan koji hvata DivideByZeroException(za deljenje sa nulom)",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796345250805-1o1aqt/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796345250805-1o1aqt/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796345252205
   }
 ]
