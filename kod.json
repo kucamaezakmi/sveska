@@ -359,5 +359,22 @@
       }
     ],
     "createdAt": 1796343852692
+  },
+  {
+    "id": "1796343890519-fy2dwh",
+    "title": "zadatak 30",
+    "note": "Napraviti klasu Artikal sa poljima naziv (string) i kolicina (int). Napraviti konstruktor sa dva parametra Artikal(string naziv, int kolicina) koji postavlja oba polja, i konstruktor sa jednim parametrom Artikal(string naziv) koji poziva prethodni konstruktor sa podrazumevanom količinom 1 (koristiti this(...)). U Main-u napraviti po jedan objekat korišćenjem oba konstruktora i ispisati podatke.",
+    "files": [
+      {
+        "name": "Program.cs",
+        "path": "kod/1796343890519-fy2dwh/Program.cs"
+      }
+    ],
+    "images": [
+      {
+        "path": "kod/1796343890519-fy2dwh/slike/1.jpg"
+      }
+    ],
+    "createdAt": 1796343891959
   }
 ]
